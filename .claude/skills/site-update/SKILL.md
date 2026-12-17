@@ -22,6 +22,7 @@ description: 個人サイト https://makiryk.github.io/ （リポジトリ C:\cl
 ```json
 {
   "name": "作品名",
+  "repo": "https://github.com/makiryk/NAME",  // 公開リポジトリがあるときだけ。「コード」リンクが出る。なければ項目ごと省く
   "featured": false,            // 主な作品なら true（全体でちょうど 4 件）
   "category": "web",            // ai（AI・エージェント）/ iot（スマートホーム・IoT）/ web（Web・ツール）
   "badge": "開発中",            // 不要なら ""

@@ -140,6 +140,14 @@ h2 .ic { color: var(--accent); }
 .flow .ar { color: var(--muted); font-size: 14px; }
 .flow .g { gap: inherit; padding: 0; border-radius: 0; background: none; }
 
+/* link to the public repository */
+.code {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 28px; margin-top: 8px;
+  padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  color: var(--accent); border: 1.5px solid currentColor;
+}
+.code:hover { background: var(--accent-soft); }
+
 .pills { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
 .pill {
   display: inline-flex; align-items: center; gap: 10px; min-height: 56px;
@@ -269,15 +277,14 @@ a.pill:hover { outline: 2px solid var(--accent); }
   display: none;
 }
 
-/* ホバー・フォーカスで一時停止 */
-.works-slider:hover .works-track,
-.works-slider:focus-within .works-track {
-  animation-play-state: paused;
-}
-.works-slider:focus-within { overflow-x: auto; }
-.works-slider:focus-within .works-track { transform: none !important; }
-.works-slider:focus-within .works-group[aria-hidden] { display: none; }
-.works-slider:focus-within .works-track { min-width: 100%; }
+.works-group .work .code { margin-top: 6px; font-size: 11px; }
+
+/* ホバー・キーボードのフォーカスで一時停止。
+   クリックでも効く :focus-within にすると、押した瞬間に列が先頭へ戻り、リンクがマウスの下から逃げる */
+.works-slider:hover .works-track { animation-play-state: paused; }
+.works-slider:is(:focus-visible, :has(:focus-visible)) { overflow-x: auto; }
+.works-slider:is(:focus-visible, :has(:focus-visible)) .works-track { animation: none; min-width: 100%; }
+.works-slider:is(:focus-visible, :has(:focus-visible)) .works-group[aria-hidden] { display: none; }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
 

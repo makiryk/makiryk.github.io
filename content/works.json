@@ -71,6 +71,7 @@
   },
   {
     "name": "AI 向け安全 SSH ツール",
+    "repo": "https://github.com/makiryk/safe-ssh",
     "featured": false,
     "category": "ai",
     "badge": "",

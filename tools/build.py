@@ -63,7 +63,19 @@ def flow(steps):
     return '<p class="flow">' + "".join(out) + "</p>"
 
 
-def work(w, show_cat=False):
+def code_link(w, hidden=False):
+    # only public repositories get a link; the copy in the looping slider stays clickable but out of the tab order
+    url = w.get("repo", "")
+    if not url:
+        return ""
+    if not re.fullmatch(r"https://github\.com/makiryk/[\w.-]+", url):
+        sys.exit(f'{w["name"]}: repo must be https://github.com/makiryk/NAME')
+    tab = ' tabindex="-1"' if hidden else ""
+    return (f'          <a class="code" href="{url}" aria-label="{html.escape(w["name"])}のコード（GitHub）"{tab}>'
+            f'{icon("code")}コード</a>\n')
+
+
+def work(w, show_cat=False, hidden=False):
     if w["color"] not in COLORS:
         sys.exit(f'{w["name"]}: color must be 1-8')
     badge = f' <span class="badge">{html.escape(w["badge"])}</span>' if w.get("badge") else ""
@@ -78,6 +90,7 @@ def work(w, show_cat=False):
             f'          <h3>{html.escape(w["name"])}{badge}</h3>\n'
             f'          <p class="desc">{html.escape(w["desc"])}</p>\n'
             f'          {flow(w["flow"])}\n'
+            f'{code_link(w, hidden)}'
             f'        </div>\n'
             f'      </li>')
 
@@ -97,15 +110,16 @@ def works_section(works):
     for cat_key in ("ai", "iot", "web"):
         for w in works:
             if not w["featured"] and w["category"] == cat_key:
-                slider_works.append(work(w, show_cat=True))
+                slider_works.append(w)
 
-    slider_cards = "\n".join(slider_works)
+    slider_cards = "\n".join(work(w, show_cat=True) for w in slider_works)
+    slider_copy = "\n".join(work(w, show_cat=True, hidden=True) for w in slider_works)
     out.extend([
         '    <div class="works-slider-wrap">',
         '      <div class="works-slider" tabindex="0" role="region" aria-label="その他の作品" aria-describedby="slider-help">',
         '        <div class="works-track">',
         f'          <ul class="works-group">\n{slider_cards}\n          </ul>',
-        f'          <ul class="works-group" aria-hidden="true" inert>\n{slider_cards}\n          </ul>',
+        f'          <ul class="works-group" aria-hidden="true">\n{slider_copy}\n          </ul>',
         '        </div>',
         '      </div>',
         '    </div>',
