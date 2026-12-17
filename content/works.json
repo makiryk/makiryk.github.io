@@ -102,7 +102,8 @@
     "flow": ["calendar:TimeTree", "arrow", "calendar:Google"]
   },
   {
-    "name": "Android Auto エミュレーター",
+    "name": "車載ナビ エミュレーター",
+    "repo": "https://github.com/makiryk/headunit-launcher",
     "featured": false,
     "category": "web",
     "badge": "",
