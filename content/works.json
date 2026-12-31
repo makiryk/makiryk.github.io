@@ -21,6 +21,7 @@
   },
   {
     "name": "エアコン自動運転 AI",
+    "repo": "https://github.com/makiryk/sharp-aircon-controller",
     "featured": true,
     "category": "iot",
     "badge": "",
